@@ -578,46 +578,45 @@
     margin-top: 18px;
   }
 
-  /* SELECTOR integrations strip (original logos) */
+  /* SELECTOR integrations inside left column */
   .selector-integrations {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-    padding-top: 18px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
   }
 
   .int-label {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--faint);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
   }
 
   .int-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 
   .int-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 10px;
+    gap: 6px;
+    padding: 5px 8px;
     background: var(--surface);
     border: 1px solid var(--line-2);
-    border-radius: 8px;
-    font-size: 13px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 500;
     color: var(--text);
     line-height: 1.2;
   }
 
   .int-ico {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 4px;
     object-fit: contain;
     display: block;
@@ -625,8 +624,8 @@
   }
 
   .int-ico-light {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: #ffffff;
     padding: 2px;
@@ -717,13 +716,43 @@
     height: auto;
   }
 
+  /* Ride layout with live mobile screenshot */
+  .ride-visual {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .ride-phone-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+    transition: border-color 0.18s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ride-phone-btn:hover { border-color: var(--acc-line); }
+  }
+
+  .ride-phone-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* Ride collage card */
   .ride-collage-box {
     position: relative;
     background: var(--surface);
     border: 1px solid var(--line-2);
     border-radius: 12px;
-    padding: 22px 22px 20px;
+    padding: 18px 18px 16px;
   }
 
   .ride-channels {
@@ -970,18 +999,21 @@
     color: var(--faint);
   }
 
-  /* Lightbox */
+  /* Lightbox with gallery controls */
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(10, 10, 12, 0.92);
+    background: rgba(10, 10, 12, 0.94);
     display: none;
-    place-items: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: 64px 20px 24px;
+    gap: 14px;
   }
 
-  .lightbox.open { display: grid; }
+  .lightbox.open { display: flex; }
 
   .lightbox-close {
     position: fixed;
@@ -997,11 +1029,36 @@
     font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
+    z-index: 2;
   }
 
+  .lightbox-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 96vw;
+  }
+
+  .lightbox-nav {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line-3);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .lightbox-nav[hidden] { display: none; }
+
   .lightbox img {
-    max-width: 94vw;
-    max-height: 82vh;
+    max-width: min(86vw, 960px);
+    max-height: 76vh;
     border-radius: 10px;
     border: 1px solid var(--line-2);
     transform: scale(0.97);
@@ -1012,6 +1069,13 @@
   .lightbox.open img {
     transform: scale(1);
     opacity: 1;
+  }
+
+  .lightbox-cap {
+    font-size: 14px;
+    color: var(--dim);
+    text-align: center;
+    min-height: 22px;
   }
 
   /* Responsive */
@@ -1056,6 +1120,8 @@
   @media (max-width: 640px) {
     .nav-links a { padding: 0 8px; font-size: 14px; }
     .btn-primary, .btn-secondary { width: 100%; }
+    .ride-visual { grid-template-columns: 1fr; }
+    .ride-phone-btn { max-width: 240px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1139,7 +1205,7 @@
   </div>
 
   <section class="wrap">
-    <h2 data-i18n="projTitle">Шесть продуктов, которые работают сейчас</h2>
+    <h2 data-i18n="projTitle">Семь продуктов, которые работают сейчас</h2>
     <p class="section-intro" data-i18n="projIntro">
       От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.
     </p>
@@ -1162,41 +1228,41 @@
           <p class="project-access" data-i18n="p1Access">
             Боевой сервис с платными пользователями, оплатой через ЮKassa и авточеками в Мой налог.
           </p>
+          <div class="selector-integrations">
+            <p class="int-label" data-i18n="p1IntLabel">Интеграции в сервисе (17 систем)</p>
+            <div class="int-grid">
+              <span class="int-chip"><img class="int-ico" src="assets/logos/vk-ads.png" alt="" />VK Ads</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/vk.svg" alt="" />ВКонтакте</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-direct-logo.png" alt="" />Яндекс Директ</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-metrika.svg" alt="" />Яндекс Метрика</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/senler-logo.png" alt="" />Senler</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/bothunter-logo.png" alt="" />BotHunter</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/telegram.svg" alt="" />Telegram</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/max.svg" alt="" />MAX</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/google-sheets-logo.svg" alt="" />Google Таблицы</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/google-calendar-logo.svg" alt="" />Google Календарь</span>
+              <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/amocrm-logo.png" alt="" /></span>amoCRM</span>
+              <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/bitrix24-logo.svg" alt="" /></span>Битрикс24</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/okocrm-logo.svg" alt="" />OkoCRM</span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/avito-logo.png" alt="" />Авито</span>
+              <span class="int-chip">
+                <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0070F0"/><circle cx="14.5" cy="12" r="4.5" fill="#fff"/><path d="M5 8h2.6v8H5z" fill="#fff"/></svg>
+                ЮKassa
+              </span>
+              <span class="int-chip">
+                <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0D6EFD"/><path d="M6.5 12.5 10 16l7.5-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Мой налог
+              </span>
+              <span class="int-chip"><img class="int-ico" src="assets/logos/prodamus-logo.svg" alt="" />Продамус</span>
+            </div>
+          </div>
         </div>
         <div class="shot-wrap">
           <span class="shot-tape" aria-hidden="true"></span>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/selector.png', this)" aria-label="Увеличить скриншот SELECTOR">
+          <button type="button" class="shot-btn" onclick="openSingle('assets/selector.png', 'Интерфейс аналитики SELECTOR', this)" aria-label="Увеличить скриншот SELECTOR">
             <img src="assets/selector.png" alt="Интерфейс аналитики SELECTOR" loading="lazy" />
           </button>
           <p class="shot-hint" data-i18n="shotHint">Нажмите на скриншот, чтобы открыть крупно.</p>
-        </div>
-        <div class="selector-integrations">
-          <p class="int-label" data-i18n="p1IntLabel">Интеграции в сервисе (17 систем)</p>
-          <div class="int-grid">
-            <span class="int-chip"><img class="int-ico" src="assets/logos/vk-ads.png" alt="" />VK Ads</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/vk.svg" alt="" />ВКонтакте</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-direct-logo.png" alt="" />Яндекс Директ</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-metrika.svg" alt="" />Яндекс Метрика</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/senler-logo.png" alt="" />Senler</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/bothunter-logo.png" alt="" />BotHunter</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/telegram.svg" alt="" />Telegram</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/max.svg" alt="" />MAX</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/google-sheets-logo.svg" alt="" />Google Таблицы</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/google-calendar-logo.svg" alt="" />Google Календарь</span>
-            <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/amocrm-logo.png" alt="" /></span>amoCRM</span>
-            <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/bitrix24-logo.svg" alt="" /></span>Битрикс24</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/okocrm-logo.svg" alt="" />OkoCRM</span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/avito-logo.png" alt="" />Авито</span>
-            <span class="int-chip">
-              <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0070F0"/><circle cx="14.5" cy="12" r="4.5" fill="#fff"/><path d="M5 8h2.6v8H5z" fill="#fff"/></svg>
-              ЮKassa
-            </span>
-            <span class="int-chip">
-              <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0D6EFD"/><path d="M6.5 12.5 10 16l7.5-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Мой налог
-            </span>
-            <span class="int-chip"><img class="int-ico" src="assets/logos/prodamus-logo.svg" alt="" />Продамус</span>
-          </div>
         </div>
       </article>
 
@@ -1204,7 +1270,6 @@
       <article class="project-feature" data-animate>
         <div>
           <p class="project-meta">
-            <!-- Official Android SVG -->
             <svg class="meta-ico" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.523 15.341a.973.973 0 0 1-.973-.973c0-.538.435-.973.973-.973s.973.435.973.973a.973.973 0 0 1-.973.973m-11.046 0a.973.973 0 0 1-.973-.973c0-.538.435-.973.973-.973s.973.435.973.973a.973.973 0 0 1-.973.973m11.405-6.02 1.946-3.37a.404.404 0 0 0-.148-.552.404.404 0 0 0-.552.148l-1.97 3.412A12.01 12.01 0 0 0 12 7.837c-1.85 0-3.6.4-5.158 1.122L4.872 5.547a.404.404 0 0 0-.552-.148.404.404 0 0 0-.148.552l1.946 3.37C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.688-7.575-6.118-9.44"/></svg>
             <span>Android · Kotlin · v1.0.35</span>
           </p>
@@ -1212,6 +1277,9 @@
           <p class="project-desc" data-i18n="p2Desc">
             Android-приложение на Kotlin, которое сделал для себя и проверяю на живых тренировках. 12-недельная программа, автоматический пересчёт рабочего веса, два таймера отдыха, фото-дневник еды и запись подхода в одно нажатие.
           </p>
+          <div class="project-cta">
+            <button type="button" class="btn-secondary" onclick="openTeloGallery(0, this)" data-i18n="p2GalleryBtn">Смотреть все 15 экранов</button>
+          </div>
           <p class="project-access" data-i18n="p2Access">
             Собственный проект в развитии, собираю и тестирую новые версии на реальном устройстве.
           </p>
@@ -1219,23 +1287,48 @@
         </div>
         <div>
           <div class="phones-pair">
-            <button type="button" class="phone-shot-btn" onclick="openLightbox('assets/telo-today.png', this)" aria-label="Увеличить экран Сегодня в приложении ТЕЛО">
-              <img src="assets/telo-today.png" alt="Экран Сегодня в приложении ТЕЛО" loading="lazy" />
+            <button type="button" class="phone-shot-btn" onclick="openTeloGallery(1, this)" aria-label="Увеличить экран Сегодня в приложении ТЕЛО">
+              <img src="assets/telo/02-today.png" alt="Экран Сегодня в приложении ТЕЛО" loading="lazy" />
             </button>
-            <button type="button" class="phone-shot-btn" onclick="openLightbox('assets/telo-exercise.png', this)" aria-label="Увеличить экран подхода в приложении ТЕЛО">
-              <img src="assets/telo-exercise.png" alt="Экран подхода в приложении ТЕЛО" loading="lazy" />
+            <button type="button" class="phone-shot-btn" onclick="openTeloGallery(3, this)" aria-label="Увеличить экран подхода в приложении ТЕЛО">
+              <img src="assets/telo/04-exercise.png" alt="Экран подхода в приложении ТЕЛО" loading="lazy" />
             </button>
           </div>
-          <p class="shot-hint" data-i18n="shotHint2">Два рабочих экрана приложения, можно увеличить по нажатию.</p>
+          <p class="shot-hint" data-i18n="shotHint2">Нажмите на экран, чтобы листать все 15 экранов приложения.</p>
         </div>
       </article>
 
-      <!-- 3. RIDE -->
-      <article class="project-feature wide-text" data-animate>
+      <!-- 3. OZHIVASHKI (AI BOT + SITE) -->
+      <article class="project-feature" data-animate>
         <div>
           <p class="project-meta">
-            <!-- Official Telegram SVG -->
-            <svg class="meta-ico" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <img class="meta-ico" src="assets/logos/telegram.svg" alt="" />
+            <img class="meta-ico" src="assets/logos/max.svg" alt="" />
+            <span>AI Bot · Site · Telegram & MAX</span>
+          </p>
+          <h3 class="project-title" data-i18n="p5Title">Оживашки: AI-бот и сайт подарков</h3>
+          <p class="project-desc" data-i18n="p5Desc">
+            Коммерческий бот с генерацией именных новогодних открыток, календарей на 2027 год, раскрасок и писем от Деда Мороза по фото ребёнка. Работает в Telegram и MAX, принимает оплату через Продамус/Робокассу и сам пробивает чеки в Мой налог.
+          </p>
+          <div class="project-cta">
+            <a href="https://ozhivashki.pages.dev" target="_blank" rel="noopener" class="btn-secondary" data-i18n="p5Btn">Открыть ozhivashki.pages.dev</a>
+          </div>
+          <p class="project-stack">Python · GPT Image · Telegram · MAX · Продамус · Мой налог</p>
+        </div>
+        <div class="shot-wrap">
+          <span class="shot-tape" aria-hidden="true"></span>
+          <button type="button" class="shot-btn" onclick="openSingle('assets/ojivashki-site.jpg', 'Сайт и примеры генераций бота Оживашки', this)" aria-label="Увеличить скриншот сайта Оживашки">
+            <img src="assets/ojivashki-site.jpg" alt="Сайт и примеры генераций Оживашки" loading="lazy" />
+          </button>
+          <p class="shot-hint" data-i18n="shotHint">Нажмите на скриншот, чтобы открыть крупно.</p>
+        </div>
+      </article>
+
+      <!-- 4. RIDE -->
+      <article class="project-feature" data-animate>
+        <div>
+          <p class="project-meta">
+            <img class="meta-ico" src="assets/logos/telegram.svg" alt="" />
             <span>Telegram Mini App · Web</span>
           </p>
           <h3 class="project-title" data-i18n="p3Title">RIDE: прокат байков во Вьетнаме</h3>
@@ -1248,30 +1341,29 @@
           <p class="project-access" data-i18n="p3Access">Открывается в браузере без регистрации, внутри работает режим админки.</p>
         </div>
 
-        <div class="ride-collage-box">
-          <span class="shot-tape" aria-hidden="true"></span>
-          <div class="ride-channels">
-            <span class="ch-pill">
-              <svg class="meta-ico" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-              Telegram
-            </span>
-            <span class="ch-pill">
-              <!-- Official WhatsApp SVG -->
-              <svg class="meta-ico" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
-              WhatsApp
-            </span>
-            <span class="ch-pill">
-              <!-- Official Google Maps pin SVG -->
-              <svg class="meta-ico" viewBox="0 0 24 24" fill="#EA4335" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-              Google Maps
-            </span>
+        <div class="ride-visual">
+          <button type="button" class="ride-phone-btn" onclick="openSingle('assets/ride-mobile.jpg', 'Мобильный экран демо RIDE', this)" aria-label="Увеличить скриншот демо RIDE">
+            <img src="assets/ride-mobile.jpg" alt="Мобильный экран RIDE" loading="lazy" />
+          </button>
+          <div class="ride-collage-box">
+            <span class="shot-tape" aria-hidden="true"></span>
+            <div class="ride-channels">
+              <span class="ch-pill">
+                <img class="meta-ico" src="assets/logos/telegram.svg" alt="" />
+                Telegram
+              </span>
+              <span class="ch-pill">
+                <svg class="meta-ico" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                WhatsApp
+              </span>
+            </div>
+            <ul class="ride-points">
+              <li data-i18n="r1">Одна ссылка работает в Telegram, WhatsApp, Zalo и Google Maps</li>
+              <li data-i18n="r2">Автопересчёт скидок за неделю и месяц в 3 валютах</li>
+              <li data-i18n="r3">Кнопка GPS формирует точку доставки на Google Maps для курьера</li>
+              <li data-i18n="r4">Админка с телефона: цены, фото и статус свободен/занят</li>
+            </ul>
           </div>
-          <ul class="ride-points">
-            <li data-i18n="r1">Одна ссылка работает в Telegram, WhatsApp, Zalo и Google Maps</li>
-            <li data-i18n="r2">Автопересчёт скидок за неделю и месяц в 3 валютах</li>
-            <li data-i18n="r3">Кнопка GPS формирует точку доставки на Google Maps для курьера</li>
-            <li data-i18n="r4">Админка с телефона: цены, фото и статус свободен/занят</li>
-          </ul>
         </div>
       </article>
     </div>
@@ -1293,14 +1385,13 @@
         <div class="row-item">
           <div>
             <h4 class="row-title">
-              <!-- OpenAI / GPT official mark -->
-              <svg class="meta-ico" viewBox="0 0 24 24" fill="#f4f4f6" aria-hidden="true"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>
-              <span data-i18n="p5Title">Боты с GPT и автоворонки</span>
+              <img class="meta-ico" src="assets/logos/bothunter-logo.png" alt="" />
+              <span data-i18n="p7Title">Бот книжного клуба</span>
             </h4>
-            <p class="row-sub">Telegram · Max · VK</p>
+            <p class="row-sub">Telegram · MAX · ЮKassa</p>
           </div>
-          <p class="row-body" data-i18n="p5Desc">
-            Боты на заказ: генератор персональных новогодних открыток на GPT для Telegram и Max, бот для книжного клуба, первичный разбор заявок и автоматические отчёты владельцу.
+          <p class="row-body" data-i18n="p7Desc">
+            Коммерческий бот для закрытого клуба: анонсы встреч, запись с оплатой, напоминания, ежемесячная подписка через ЮKassa и автоматический контроль доступа в закрытые группы Telegram и MAX.
           </p>
         </div>
 
@@ -1425,7 +1516,12 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" onclick="closeLightbox(event)">
   <button type="button" class="lightbox-close" id="lightboxClose" onclick="closeLightbox()" data-i18n="closeBtn">Закрыть</button>
-  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-stage">
+    <button type="button" class="lightbox-nav" id="lbPrev" onclick="stepGallery(-1)" aria-label="Предыдущий экран">Назад</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox-nav" id="lbNext" onclick="stepGallery(1)" aria-label="Следующий экран">Вперёд</button>
+  </div>
+  <div class="lightbox-cap" id="lightboxCap"></div>
 </div>
 
 <script>
@@ -1446,7 +1542,7 @@ const I18N = {
     chipVal: "2-5 дней",
     chipSub: "на ваш телефон",
     divProjects: "Сделанные проекты",
-    projTitle: "Шесть продуктов, которые работают сейчас",
+    projTitle: "Семь продуктов, которые работают сейчас",
     projIntro: "От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.",
     p1Desc: "Мой SaaS-сервис аналитики и контроля рекламы для таргетологов и агентств. Подтягивает расходы, заявки и статусы из рекламных кабинетов, бот-платформ и CRM на один экран, сравнивает динамику по дням и шлёт алерты и отчёты клиентам.",
     p1Btn: "Открыть selector-ads.ru",
@@ -1455,8 +1551,14 @@ const I18N = {
     shotHint: "Нажмите на скриншот, чтобы открыть крупно.",
     p2Title: "ТЕЛО: тренировки и питание",
     p2Desc: "Android-приложение на Kotlin, которое сделал для себя и проверяю на живых тренировках. 12-недельная программа, автоматический пересчёт рабочего веса, два таймера отдыха, фото-дневник еды и запись подхода в одно нажатие.",
+    p2GalleryBtn: "Смотреть все 15 экранов",
     p2Access: "Собственный проект в развитии, собираю и тестирую новые версии на реальном устройстве.",
-    shotHint2: "Два рабочих экрана приложения, можно увеличить по нажатию.",
+    shotHint2: "Нажмите на экран, чтобы листать все 15 экранов приложения.",
+    p5Title: "Оживашки: AI-бот и сайт подарков",
+    p5Desc: "Коммерческий бот с генерацией именных новогодних открыток, календарей на 2027 год, раскрасок и писем от Деда Мороза по фото ребёнка. Работает в Telegram и MAX, принимает оплату через Продамус/Робокассу и сам пробивает чеки в Мой налог.",
+    p5Btn: "Открыть ozhivashki.pages.dev",
+    p7Title: "Бот книжного клуба",
+    p7Desc: "Коммерческий бот для закрытого клуба: анонсы встреч, запись с оплатой, напоминания, ежемесячная подписка через ЮKassa и автоматический контроль доступа в закрытые группы Telegram и MAX.",
     p3Title: "RIDE: прокат байков во Вьетнаме",
     p3Desc: "Мини-приложение для прокатов байков и велосипедов. Открывается по одной ссылке из Telegram, WhatsApp, Zalo и Google Maps: цены в донгах, долларах и рублях, отправка GPS-точки в одно нажатие, выбор оплаты при получении и админка владельца прямо с телефона.",
     p3Btn: "Открыть демо RIDE",
@@ -1467,8 +1569,8 @@ const I18N = {
     r4: "Админка с телефона: цены, фото и статус свободен/занят",
     moreTitle: "Другие проекты",
     p4Desc: "Внутренняя система на английском для компании морского снабжения в Дубае. Менеджеры разбирают входящие заявки, подбирают поставщиков, собирают коммерческие предложения и отслеживают статусы поставок на суда в одном окне.",
-    p5Title: "Боты с GPT и автоворонки",
-    p5Desc: "Боты на заказ: генератор персональных новогодних открыток на GPT для Telegram и Max, бот для книжного клуба, первичный разбор заявок и автоматические отчёты владельцу.",
+    p5Title: "Оживашки: AI-бот и сайт подарков",
+    p5Desc: "Коммерческий бот с генерацией именных новогодних открыток, календарей на 2027 год, раскрасок и писем от Деда Мороза по фото ребёнка. Работает в Telegram и MAX, принимает оплату через Продамус/Робокассу и сам пробивает чеки в Мой налог.",
     p6Desc: "Моя программа в трее Windows для параллельной работы с ИИ-агентами (Claude и Antigravity): хранит общий контекст и статусы задач. За счёт неё собираю рабочие прототипы за дни.",
     divFormats: "Форматы и сроки",
     fmtTitle: "Что делаю под ключ",
@@ -1515,7 +1617,7 @@ const I18N = {
     chipVal: "2-5 days",
     chipSub: "on your phone",
     divProjects: "Shipped projects",
-    projTitle: "Six working products live today",
+    projTitle: "Seven working products live today",
     projIntro: "From my own SaaS and native Android app to an internal operations system for a company in Dubai.",
     p1Desc: "My own ad analytics and monitoring SaaS for marketers and agencies. Pulls spend, leads, and deal stages from ad platforms, chatbot tools, and CRMs onto one screen, compares daily trends, and sends automated alerts and client reports.",
     p1Btn: "Visit selector-ads.ru",
@@ -1524,8 +1626,14 @@ const I18N = {
     shotHint: "Click the screenshot to view full size.",
     p2Title: "TELO: workouts and nutrition",
     p2Desc: "Native Kotlin Android app I built and test on my own workouts. 12-week plan, automatic weight progression, dual rest timers, photo food diary, and one-tap set logging.",
+    p2GalleryBtn: "View all 15 screens",
     p2Access: "Personal product in active development, tested on a real device.",
-    shotHint2: "Two live app screens; click to enlarge.",
+    shotHint2: "Click a screen to browse all 15 screens of the app.",
+    p5Title: "Ozhivashki: AI Gift Bot & Website",
+    p5Desc: "Commercial GPT image bot generating personalized holiday postcards, 2027 calendars, coloring books, and letters from Santa from a child's photo. Runs on Telegram and MAX with automated payments and tax receipts.",
+    p5Btn: "Visit ozhivashki.pages.dev",
+    p7Title: "Book Club Bot",
+    p7Desc: "Commercial bot for a private community: event announcements, paid sign-ups, reminders, recurring YooKassa subscriptions, and automated access control for Telegram and MAX groups.",
     p3Title: "RIDE: Vietnam bike rental",
     p3Desc: "Booking web-app and Telegram Mini App for bike rentals. One link works across Telegram, WhatsApp, Zalo, and Google Maps: pricing in VND, USD, and RUB, one-tap GPS delivery pin, pay-on-delivery options, and a mobile owner admin.",
     p3Btn: "Open RIDE demo",
@@ -1536,8 +1644,8 @@ const I18N = {
     r4: "Mobile admin panel: prices, photos, and availability toggles",
     moreTitle: "More projects",
     p4Desc: "Internal English-language platform for a marine supply company in Dubai. Managers process incoming RFQs, match vendors, build quotes, and track vessel deliveries in one window.",
-    p5Title: "GPT bots and lead flows",
-    p5Desc: "Client bots for Telegram, Max, and VK: GPT-powered personalized card generator, book club bot, initial lead triage, and automated owner reports.",
+    p5Title: "Ozhivashki: AI Gift Bot & Website",
+    p5Desc: "Commercial GPT image bot generating personalized holiday postcards, 2027 calendars, coloring books, and letters from Santa from a child's photo. Runs on Telegram and MAX with automated payments and tax receipts.",
     p6Desc: "My Windows tray workspace for running parallel AI coding agents (Claude and Antigravity) with shared context and task tracking. Lets me ship prototypes in days.",
     divFormats: "Formats and timelines",
     fmtTitle: "What I build end-to-end",
@@ -1607,14 +1715,65 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelectorAll("[data-animate]").forEach(el => obs.observe(el));
 }
 
-function openLightbox(src, triggerEl) {
-  lastTrigger = triggerEl || null;
-  const lb = document.getElementById("lightbox");
+const TELO_SCREENS = [
+  { src: "assets/telo/01-onboarding.png", ru: "Онбординг", en: "Onboarding" },
+  { src: "assets/telo/02-today.png", ru: "Экран Сегодня", en: "Today screen" },
+  { src: "assets/telo/03-meal-check.png", ru: "Отметка приёма пищи", en: "Meal check-in" },
+  { src: "assets/telo/04-exercise.png", ru: "Экран подхода", en: "Exercise set screen" },
+  { src: "assets/telo/05-rest-timer.png", ru: "Таймер отдыха", en: "Rest timer" },
+  { src: "assets/telo/06-summary.png", ru: "Итоги тренировки", en: "Workout summary" },
+  { src: "assets/telo/07-today-done.png", ru: "День выполнен", en: "Day completed" },
+  { src: "assets/telo/08-program.png", ru: "Программа на 12 недель", en: "12-week program" },
+  { src: "assets/telo/09-ladders.png", ru: "Лестницы упражнений", en: "Exercise ladders" },
+  { src: "assets/telo/10-exercise-card-video.png", ru: "Карточка упражнения", en: "Exercise card" },
+  { src: "assets/telo/11-progress.png", ru: "Прогресс", en: "Progress" },
+  { src: "assets/telo/12-progress-week.png", ru: "Прогресс за неделю", en: "Weekly progress" },
+  { src: "assets/telo/13-menu.png", ru: "Меню питания", en: "Meal plan" },
+  { src: "assets/telo/14-cafe.png", ru: "Выбор в кафе", en: "Eating out guide" },
+  { src: "assets/telo/15-guide.png", ru: "Справочник", en: "Guide" }
+];
+
+let galleryItems = [];
+let galleryIndex = 0;
+
+function renderLightbox() {
+  const item = galleryItems[galleryIndex];
+  if (!item) return;
   const img = document.getElementById("lightboxImg");
-  img.src = src;
-  img.alt = triggerEl ? (triggerEl.getAttribute("aria-label") || "") : "";
-  lb.classList.add("open");
+  const cap = document.getElementById("lightboxCap");
+  const multi = galleryItems.length > 1;
+  document.getElementById("lbPrev").hidden = !multi;
+  document.getElementById("lbNext").hidden = !multi;
+  document.getElementById("lbPrev").textContent = currentLang === "en" ? "Prev" : "Назад";
+  document.getElementById("lbNext").textContent = currentLang === "en" ? "Next" : "Вперёд";
+  img.src = item.src;
+  const label = typeof item.label === "string" ? item.label : (currentLang === "en" ? item.en : item.ru);
+  img.alt = label;
+  cap.textContent = multi ? `${galleryIndex + 1} / ${galleryItems.length} · ${label}` : label;
+}
+
+function openSingle(src, label, triggerEl) {
+  lastTrigger = triggerEl || null;
+  galleryItems = [{ src, label }];
+  galleryIndex = 0;
+  renderLightbox();
+  document.getElementById("lightbox").classList.add("open");
   document.getElementById("lightboxClose").focus();
+}
+
+function openTeloGallery(startIdx, triggerEl) {
+  lastTrigger = triggerEl || null;
+  galleryItems = TELO_SCREENS;
+  galleryIndex = startIdx || 0;
+  renderLightbox();
+  document.getElementById("lightbox").classList.add("open");
+  document.getElementById("lightboxClose").focus();
+}
+
+function stepGallery(delta) {
+  if (galleryItems.length < 2) return;
+  galleryIndex = (galleryIndex + delta + galleryItems.length) % galleryItems.length;
+  renderLightbox();
 }
 
 function closeLightbox(e) {
@@ -1627,9 +1786,10 @@ function closeLightbox(e) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.getElementById("lightbox").classList.contains("open")) {
-    closeLightbox();
-  }
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") stepGallery(-1);
+  if (e.key === "ArrowRight") stepGallery(1);
 });
 
 async function copyEmail() {
