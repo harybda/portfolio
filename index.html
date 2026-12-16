@@ -373,13 +373,13 @@
     left: -14px;
     bottom: 24px;
     z-index: 3;
-    width: 215px;
-    padding: 11px 13px 10px;
+    width: 196px;
+    padding: 13px 15px 12px;
     background: var(--surface);
     border: 1px solid var(--line-2);
     border-radius: var(--r-sm);
     transform: rotate(-2.5deg);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
     transition: transform 0.2s var(--ease-out);
   }
 
@@ -396,31 +396,37 @@
     width: 48px;
     height: 16px;
     margin-left: -24px;
-    background: rgba(244, 244, 246, 0.22);
+    background: rgba(250, 204, 21, 0.34);
     transform: rotate(3.5deg);
   }
 
   .kl-chip-lab {
-    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--dim);
     display: block;
   }
 
   .kl-chip-val {
     font-family: "Unbounded", system-ui, sans-serif;
-    font-size: 15px;
+    font-size: 22px;
+    line-height: 1.18;
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--text);
+    font-variant-numeric: tabular-nums;
     display: block;
-    margin-top: 2px;
+    margin-top: 5px;
   }
 
   .kl-chip-sub {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--acc);
     font-weight: 600;
     display: block;
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
   /* Torn yellow paper divider (from SELECTOR) */
@@ -1053,9 +1059,9 @@
         </div>
         <div class="kl-chip">
           <span class="kl-chip-tape" aria-hidden="true"></span>
-          <span class="kl-chip-lab" data-i18n="chipLab">Кирилл Ермолаев</span>
-          <span class="kl-chip-val" data-i18n="chipVal">Вьетнам · Remote</span>
-          <span class="kl-chip-sub" data-i18n="chipSub">Прототип за 2-5 дней</span>
+          <span class="kl-chip-lab" data-i18n="chipLab">Первый прототип</span>
+          <span class="kl-chip-val" data-i18n="chipVal">2-5 дней</span>
+          <span class="kl-chip-sub" data-i18n="chipSub">на ваш телефон</span>
         </div>
       </div>
     </div>
@@ -1342,9 +1348,9 @@ const I18N = {
     ctaPrimary: "Написать в Telegram",
     ctaProjects: "Посмотреть проекты",
     heroNote: "ТЗ не нужно: хватит 2-3 предложений о задаче, отвечаю лично.",
-    chipLab: "Кирилл Ермолаев",
-    chipVal: "Вьетнам · Remote",
-    chipSub: "Прототип за 2-5 дней",
+    chipLab: "Первый прототип",
+    chipVal: "2-5 дней",
+    chipSub: "на ваш телефон",
     divProjects: "Сделанные проекты",
     projTitle: "Шесть продуктов, которые работают сейчас",
     projIntro: "От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.",
@@ -1409,9 +1415,9 @@ const I18N = {
     ctaPrimary: "Message on Telegram",
     ctaProjects: "View projects",
     heroNote: "No formal spec needed: 2-3 sentences about your task are enough. I reply personally.",
-    chipLab: "Kirill Ermolaev",
-    chipVal: "Vietnam · Remote",
-    chipSub: "Prototype in 2-5 days",
+    chipLab: "First prototype",
+    chipVal: "2-5 days",
+    chipSub: "on your phone",
     divProjects: "Shipped projects",
     projTitle: "Six working products live today",
     projIntro: "From my own SaaS and native Android app to an internal operations system for a company in Dubai.",
