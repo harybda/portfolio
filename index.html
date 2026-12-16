@@ -578,6 +578,71 @@
     margin-top: 18px;
   }
 
+  /* SELECTOR integrations strip (original logos) */
+  .selector-integrations {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .int-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+    margin: 0 0 12px;
+  }
+
+  .int-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .int-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .int-ico {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .int-ico-light {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .int-ico-light img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
   /* Screenshots with subtle collage tape */
   .shot-wrap {
     position: relative;
@@ -1084,18 +1149,19 @@
       <article class="project-feature" data-animate>
         <div>
           <p class="project-meta">
-            <!-- Official VK SVG -->
-            <svg class="meta-ico" viewBox="0 0 24 24" fill="#0077FF" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.862-.525-2.049-1.714-1.033-1.01-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.049.17.475-.085.72-.576.72z"/></svg>
+            <img class="meta-ico" src="assets/logos/vk-ads.png" alt="" style="border-radius:4px" />
             <span>SaaS · Web · 2025-2026</span>
           </p>
           <h3 class="project-title">SELECTOR</h3>
           <p class="project-desc" data-i18n="p1Desc">
-            Мой сервис аналитики рекламы для таргетологов VK Ads. Подтягивает расходы из кабинета и заявки из Senler на один экран, сравнивает дни между собой и показывает, какое объявление приносит заявки. Заменил ручные Google-таблицы.
+            Мой SaaS-сервис аналитики и контроля рекламы для таргетологов и агентств. Подтягивает расходы, заявки и статусы из рекламных кабинетов, бот-платформ и CRM на один экран, сравнивает динамику по дням и шлёт алерты и отчёты клиентам.
           </p>
+          <div class="project-cta">
+            <a href="https://selector-ads.ru" target="_blank" rel="noopener" class="btn-secondary" data-i18n="p1Btn">Открыть selector-ads.ru</a>
+          </div>
           <p class="project-access" data-i18n="p1Access">
-            Рабочий сервис с платными пользователями, показываю на личном созвоне.
+            Боевой сервис с платными пользователями, оплатой через ЮKassa и авточеками в Мой налог.
           </p>
-          <p class="project-stack">Next.js · VK Ads API · Senler</p>
         </div>
         <div class="shot-wrap">
           <span class="shot-tape" aria-hidden="true"></span>
@@ -1103,6 +1169,34 @@
             <img src="assets/selector.png" alt="Интерфейс аналитики SELECTOR" loading="lazy" />
           </button>
           <p class="shot-hint" data-i18n="shotHint">Нажмите на скриншот, чтобы открыть крупно.</p>
+        </div>
+        <div class="selector-integrations">
+          <p class="int-label" data-i18n="p1IntLabel">Интеграции в сервисе (17 систем)</p>
+          <div class="int-grid">
+            <span class="int-chip"><img class="int-ico" src="assets/logos/vk-ads.png" alt="" />VK Ads</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/vk.svg" alt="" />ВКонтакте</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-direct-logo.png" alt="" />Яндекс Директ</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/yandex-metrika.svg" alt="" />Яндекс Метрика</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/senler-logo.png" alt="" />Senler</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/bothunter-logo.png" alt="" />BotHunter</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/telegram.svg" alt="" />Telegram</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/max.svg" alt="" />MAX</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/google-sheets-logo.svg" alt="" />Google Таблицы</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/google-calendar-logo.svg" alt="" />Google Календарь</span>
+            <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/amocrm-logo.png" alt="" /></span>amoCRM</span>
+            <span class="int-chip"><span class="int-ico-light"><img src="assets/logos/bitrix24-logo.svg" alt="" /></span>Битрикс24</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/okocrm-logo.svg" alt="" />OkoCRM</span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/avito-logo.png" alt="" />Авито</span>
+            <span class="int-chip">
+              <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0070F0"/><circle cx="14.5" cy="12" r="4.5" fill="#fff"/><path d="M5 8h2.6v8H5z" fill="#fff"/></svg>
+              ЮKassa
+            </span>
+            <span class="int-chip">
+              <svg class="int-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0D6EFD"/><path d="M6.5 12.5 10 16l7.5-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Мой налог
+            </span>
+            <span class="int-chip"><img class="int-ico" src="assets/logos/prodamus-logo.svg" alt="" />Продамус</span>
+          </div>
         </div>
       </article>
 
@@ -1306,7 +1400,7 @@
         </a>
         <button type="button" class="btn-secondary" id="emailBtn" onclick="copyEmail()">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span id="emailBtnText" data-i18n="copyEmailBtn">Скопировать почту ermolaev.zek@gmail.com</span>
+          <span id="emailBtnText" data-i18n="copyEmailBtn">Скопировать почту selector.harybda@gmail.com</span>
         </button>
         <div class="social-row">
           <a href="https://github.com/harybda" target="_blank" rel="noopener" class="social-link">
@@ -1354,8 +1448,10 @@ const I18N = {
     divProjects: "Сделанные проекты",
     projTitle: "Шесть продуктов, которые работают сейчас",
     projIntro: "От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.",
-    p1Desc: "Мой сервис аналитики рекламы для таргетологов VK Ads. Подтягивает расходы из кабинета и заявки из Senler на один экран, сравнивает дни между собой и показывает, какое объявление приносит заявки. Заменил ручные Google-таблицы.",
-    p1Access: "Рабочий сервис с платными пользователями, показываю на личном созвоне.",
+    p1Desc: "Мой SaaS-сервис аналитики и контроля рекламы для таргетологов и агентств. Подтягивает расходы, заявки и статусы из рекламных кабинетов, бот-платформ и CRM на один экран, сравнивает динамику по дням и шлёт алерты и отчёты клиентам.",
+    p1Btn: "Открыть selector-ads.ru",
+    p1Access: "Боевой сервис с платными пользователями, оплатой через ЮKassa и авточеками в Мой налог.",
+    p1IntLabel: "Интеграции в сервисе (17 систем)",
     shotHint: "Нажмите на скриншот, чтобы открыть крупно.",
     p2Title: "ТЕЛО: тренировки и питание",
     p2Desc: "Android-приложение на Kotlin, которое сделал для себя и проверяю на живых тренировках. 12-недельная программа, автоматический пересчёт рабочего веса, два таймера отдыха, фото-дневник еды и запись подхода в одно нажатие.",
@@ -1396,9 +1492,9 @@ const I18N = {
     divContact: "Связаться",
     cTitle: "Напишите, какую задачу нужно решить",
     cSub: "ТЗ не нужно: хватит 2-3 предложений о бизнесе и что должно получиться. Отвечаю лично в Telegram, прикину структуру экрана, сроки и стоимость.",
-    copyEmailBtn: "Скопировать почту ermolaev.zek@gmail.com",
+    copyEmailBtn: "Скопировать почту selector.harybda@gmail.com",
     emailCopied: "Почта скопирована",
-    emailFallback: "Скопируйте вручную: ermolaev.zek@gmail.com",
+    emailFallback: "Скопируйте вручную: selector.harybda@gmail.com",
     linkVk: "ВКонтакте",
     footerCopy: "© 2026 Кирилл Ермолаев · harybda",
     closeBtn: "Закрыть"
@@ -1421,8 +1517,10 @@ const I18N = {
     divProjects: "Shipped projects",
     projTitle: "Six working products live today",
     projIntro: "From my own SaaS and native Android app to an internal operations system for a company in Dubai.",
-    p1Desc: "My own ad analytics SaaS for performance marketers. Pulls ad spend and CRM leads onto one screen, compares days side by side, and shows which ad actually brings leads. Replaced manual spreadsheets.",
-    p1Access: "Live product with paying users; demo available on a short call.",
+    p1Desc: "My own ad analytics and monitoring SaaS for marketers and agencies. Pulls spend, leads, and deal stages from ad platforms, chatbot tools, and CRMs onto one screen, compares daily trends, and sends automated alerts and client reports.",
+    p1Btn: "Visit selector-ads.ru",
+    p1Access: "Live SaaS with paying users, YooKassa billing, and automated tax receipts.",
+    p1IntLabel: "Integrations built in (17 systems)",
     shotHint: "Click the screenshot to view full size.",
     p2Title: "TELO: workouts and nutrition",
     p2Desc: "Native Kotlin Android app I built and test on my own workouts. 12-week plan, automatic weight progression, dual rest timers, photo food diary, and one-tap set logging.",
@@ -1463,9 +1561,9 @@ const I18N = {
     divContact: "Contact",
     cTitle: "Tell me what you need to build",
     cSub: "No spec required: 2-3 sentences about your business and goal are enough. I reply personally on Telegram with screen structure, timeline, and cost.",
-    copyEmailBtn: "Copy email ermolaev.zek@gmail.com",
+    copyEmailBtn: "Copy email selector.harybda@gmail.com",
     emailCopied: "Email copied",
-    emailFallback: "Copy manually: ermolaev.zek@gmail.com",
+    emailFallback: "Copy manually: selector.harybda@gmail.com",
     linkVk: "VK",
     footerCopy: "© 2026 Kirill Ermolaev · harybda",
     closeBtn: "Close"
@@ -1536,7 +1634,7 @@ document.addEventListener("keydown", (e) => {
 
 async function copyEmail() {
   const txt = document.getElementById("emailBtnText");
-  const email = "ermolaev.zek@gmail.com";
+  const email = "selector.harybda@gmail.com";
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
     await navigator.clipboard.writeText(email);
