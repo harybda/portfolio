@@ -716,6 +716,28 @@
     height: auto;
   }
 
+  /* Knight: animated series */
+  .series-top { padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(28px, 4vw, 48px); scroll-margin-top: 104px; }
+  .hero-hi {
+    font-family: "Unbounded", system-ui, sans-serif;
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-weight: 600;
+    color: var(--acc);
+    margin: 0 0 14px;
+  }
+  .knight-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .knight-link { cursor: pointer; }
+  .knight-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
   /* Ride layout with live mobile screenshot */
   .ride-visual {
     display: grid;
@@ -1091,6 +1113,7 @@
     .portrait-collage {
       justify-self: center;
       max-width: 360px;
+      order: -1;
     }
 
     .kl-chip {
@@ -1156,19 +1179,58 @@
 </header>
 
 <main>
+  <!-- SERIES FIRST -->
+  <section class="wrap series-top" id="knight">
+    <h2 data-i18n="topTitle">Анимационный сериал и семь рабочих продуктов</h2>
+    <p class="section-intro" data-i18n="topIntro">Начну с сериала, продукты ниже.</p>
+    <div class="featured-list">
+      <!-- KNIGHT (ANIMATED SERIES) -->
+      <article class="project-feature" data-animate>
+        <div>
+          <p class="project-meta">
+            <span>AI Animation · Instagram & YouTube · 2026</span>
+          </p>
+          <h3 class="project-title" data-i18n="k1Title">Рыцарь, живущий одним днём: анимация по манхве</h3>
+          <p class="project-desc" data-i18n="k1Desc">
+            Сериал для Instagram и YouTube, который веду один: раскадровка по страницам манхвы, картинка, голоса и монтаж. Пролог за 4 дня посмотрели 56 тысяч раз. Новая серия примерно раз в неделю.
+          </p>
+          <div class="project-cta knight-cta">
+            <a href="https://www.youtube.com/shorts/fYjrUR0s2Nc" target="_blank" rel="noopener" class="btn-primary" data-i18n="k1Btn">Смотреть пролог, 2 минуты</a>
+            <a href="https://www.instagram.com/harybda/" target="_blank" rel="noopener" class="btn-secondary" data-i18n="k1Btn2">Все серии в Instagram</a>
+          </div>
+          <p class="project-access" data-i18n="k1Access">
+            Фанатская анимация. Авторы манхвы: 소울풍, 이현민, 가나라, 이안. Официально она выходит на WEBTOON: The Knight Only Lives Today.
+          </p>
+          <p class="project-stack">Claude · Kling · ElevenLabs · ffmpeg</p>
+        </div>
+        <div>
+          <div class="phones-pair">
+            <a href="https://www.youtube.com/shorts/fYjrUR0s2Nc" target="_blank" rel="noopener" class="phone-shot-btn knight-link" aria-label="Смотреть пролог на YouTube">
+              <img src="assets/knight/prologue.jpg" alt="Обложка пролога «Рыцарь, живущий одним днём»" width="540" height="960" loading="lazy" />
+            </a>
+            <video class="knight-video" controls playsinline preload="none" poster="assets/knight/clip.jpg" width="540" height="960" aria-label="Отрывок из первой серии, 24 секунды">
+              <source src="assets/knight/clip.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="shot-hint" data-i18n="k1Hint">Слева пролог целиком, справа отрывок из первой серии, 24 секунды со звуком.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- HERO -->
   <div class="wrap">
     <div class="hero">
       <div>
         <div class="hero-reveal">
-          <span class="kl-tag" data-i18n="heroTag">Product UX · Telegram Mini Apps · AI</span>
+          <p class="hero-hi" data-i18n="heroHi">Привет, я Кирилл Ермолаев</p>
         </div>
         <h1 class="hero-reveal">
           <span data-i18n="heroH1a">Собираю приложения и ботов, где клиент доходит до</span>
           <mark class="kl-mark" data-i18n="heroH1b">заявки</mark>
         </h1>
         <p class="hero-reveal hero-lead" data-i18n="heroLead">
-          Я Кирилл Ермолаев. 4 года делал рекламу и воронки, теперь сам собираю рабочие инструменты: веб-сервисы, Android-приложения, Telegram Mini Apps и ботов с GPT. Первый кликабельный прототип отдаю на телефон за 2-5 дней, чтобы проверить идею на живых людях до большой разработки.
+          Сериал выше тоже моя работа. 4 года делал рекламу и воронки, теперь сам собираю рабочие инструменты: веб-сервисы, Android-приложения, Telegram Mini Apps и ботов с GPT. Первый кликабельный прототип отдаю на телефон за 2-5 дней, чтобы проверить идею на живых людях до большой разработки.
         </p>
         <div class="hero-reveal">
           <div class="btn-row">
@@ -1260,7 +1322,7 @@
         <div class="shot-wrap">
           <span class="shot-tape" aria-hidden="true"></span>
           <button type="button" class="shot-btn" onclick="openSingle('assets/selector.png', 'Интерфейс аналитики SELECTOR', this)" aria-label="Увеличить скриншот SELECTOR">
-            <img src="assets/selector.png" alt="Интерфейс аналитики SELECTOR" loading="lazy" />
+            <img src="assets/selector.png" alt="Интерфейс аналитики SELECTOR" width="721" height="754" loading="lazy" />
           </button>
           <p class="shot-hint" data-i18n="shotHint">Нажмите на скриншот, чтобы открыть крупно.</p>
         </div>
@@ -1288,10 +1350,10 @@
         <div>
           <div class="phones-pair">
             <button type="button" class="phone-shot-btn" onclick="openTeloGallery(1, this)" aria-label="Увеличить экран Сегодня в приложении ТЕЛО">
-              <img src="assets/telo/02-today.png" alt="Экран Сегодня в приложении ТЕЛО" loading="lazy" />
+              <img src="assets/telo/02-today.png" alt="Экран Сегодня в приложении ТЕЛО" width="1080" height="2400" loading="lazy" />
             </button>
             <button type="button" class="phone-shot-btn" onclick="openTeloGallery(3, this)" aria-label="Увеличить экран подхода в приложении ТЕЛО">
-              <img src="assets/telo/04-exercise.png" alt="Экран подхода в приложении ТЕЛО" loading="lazy" />
+              <img src="assets/telo/04-exercise.png" alt="Экран подхода в приложении ТЕЛО" width="1080" height="2400" loading="lazy" />
             </button>
           </div>
           <p class="shot-hint" data-i18n="shotHint2">Нажмите на экран, чтобы листать все 15 экранов приложения.</p>
@@ -1318,7 +1380,7 @@
         <div class="shot-wrap">
           <span class="shot-tape" aria-hidden="true"></span>
           <button type="button" class="shot-btn" onclick="openSingle('assets/ojivashki-site.jpg', 'Сайт и примеры генераций бота Оживашки', this)" aria-label="Увеличить скриншот сайта Оживашки">
-            <img src="assets/ojivashki-site.jpg" alt="Сайт и примеры генераций Оживашки" loading="lazy" />
+            <img src="assets/ojivashki-site.jpg" alt="Сайт и примеры генераций Оживашки" width="1200" height="773" loading="lazy" />
           </button>
           <p class="shot-hint" data-i18n="shotHint">Нажмите на скриншот, чтобы открыть крупно.</p>
         </div>
@@ -1343,7 +1405,7 @@
 
         <div class="ride-visual">
           <button type="button" class="ride-phone-btn" onclick="openSingle('assets/ride-mobile.jpg', 'Мобильный экран демо RIDE', this)" aria-label="Увеличить скриншот демо RIDE">
-            <img src="assets/ride-mobile.jpg" alt="Мобильный экран RIDE" loading="lazy" />
+            <img src="assets/ride-mobile.jpg" alt="Мобильный экран RIDE" width="760" height="1382" loading="lazy" />
           </button>
           <div class="ride-collage-box">
             <span class="shot-tape" aria-hidden="true"></span>
@@ -1546,10 +1608,9 @@ const I18N = {
     navProjects: "Проекты",
     navFormats: "Форматы",
     navContact: "Контакты",
-    heroTag: "Product UX · Telegram Mini Apps · AI",
     heroH1a: "Собираю приложения и ботов, где клиент доходит до",
     heroH1b: "заявки",
-    heroLead: "Я Кирилл Ермолаев. 4 года делал рекламу и воронки, теперь сам собираю рабочие инструменты: веб-сервисы, Android-приложения, Telegram Mini Apps и ботов с GPT. Первый кликабельный прототип отдаю на телефон за 2-5 дней, чтобы проверить идею на живых людях до большой разработки.",
+    heroLead: "Сериал выше тоже моя работа. 4 года делал рекламу и воронки, теперь сам собираю рабочие инструменты: веб-сервисы, Android-приложения, Telegram Mini Apps и ботов с GPT. Первый кликабельный прототип отдаю на телефон за 2-5 дней, чтобы проверить идею на живых людях до большой разработки.",
     ctaPrimary: "Написать в Telegram",
     ctaProjects: "Посмотреть проекты",
     heroNote: "ТЗ не нужно: хватит 2-3 предложений о задаче, отвечаю лично.",
@@ -1557,7 +1618,16 @@ const I18N = {
     chipVal: "2-5 дней",
     chipSub: "на ваш телефон",
     divProjects: "Сделанные проекты",
+    topTitle: "Анимационный сериал и семь рабочих продуктов",
+    topIntro: "Начну с сериала, продукты ниже.",
+    heroHi: "Привет, я Кирилл Ермолаев",
     projTitle: "Семь продуктов, которые работают сейчас",
+    k1Title: "Рыцарь, живущий одним днём: анимация по манхве",
+    k1Desc: "Сериал для Instagram и YouTube, который веду один: раскадровка по страницам манхвы, картинка, голоса и монтаж. Пролог за 4 дня посмотрели 56 тысяч раз. Новая серия примерно раз в неделю.",
+    k1Btn: "Смотреть пролог, 2 минуты",
+    k1Btn2: "Все серии в Instagram",
+    k1Access: "Фанатская анимация. Авторы манхвы: 소울풍, 이현민, 가나라, 이안. Официально она выходит на WEBTOON: The Knight Only Lives Today.",
+    k1Hint: "Слева пролог целиком, справа отрывок из первой серии, 24 секунды со звуком.",
     projIntro: "От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.",
     p1Desc: "Мой SaaS-сервис аналитики и контроля рекламы для таргетологов и агентств. Подтягивает расходы, заявки и статусы из рекламных кабинетов, бот-платформ и CRM на один экран, сравнивает динамику по дням и шлёт алерты и отчёты клиентам.",
     p1Btn: "Открыть selector-ads.ru",
@@ -1621,10 +1691,9 @@ const I18N = {
     navProjects: "Projects",
     navFormats: "Formats",
     navContact: "Contact",
-    heroTag: "Product UX · Telegram Mini Apps · AI",
     heroH1a: "I build apps and bots that take customers straight to",
     heroH1b: "booking",
-    heroLead: "I am Kirill Ermolaev. After 4 years in performance marketing and funnels, I build working tools myself: web apps, Android apps, Telegram Mini Apps, and GPT bots. You get a clickable prototype on your phone in 2-5 days to test on real users before committing to a full build.",
+    heroLead: "The series above is my work too. After 4 years in performance marketing and funnels, I build working tools myself: web apps, Android apps, Telegram Mini Apps, and GPT bots. You get a clickable prototype on your phone in 2-5 days to test on real users before committing to a full build.",
     ctaPrimary: "Message on Telegram",
     ctaProjects: "View projects",
     heroNote: "No formal spec needed: 2-3 sentences about your task are enough. I reply personally.",
@@ -1632,7 +1701,16 @@ const I18N = {
     chipVal: "2-5 days",
     chipSub: "on your phone",
     divProjects: "Shipped projects",
+    topTitle: "An animated series and seven working products",
+    topIntro: "The series first, the products are below.",
+    heroHi: "Hi, I'm Kirill Ermolaev",
     projTitle: "Seven working products live today",
+    k1Title: "The Knight Only Lives Today: manhwa animation",
+    k1Desc: "A series for Instagram and YouTube that I run alone: storyboards from the manhwa pages, visuals, voices and editing. The prologue got 56,000 views in 4 days. A new episode comes out about once a week, in Russian.",
+    k1Btn: "Watch the prologue, 2 min",
+    k1Btn2: "All episodes on Instagram",
+    k1Access: "Fan animation. Manhwa authors: 소울풍, 이현민, 가나라, 이안. The official release is on WEBTOON: The Knight Only Lives Today.",
+    k1Hint: "Left: the full prologue. Right: a 24-second clip from episode one, with sound.",
     projIntro: "From my own SaaS and native Android app to an internal operations system for a company in Dubai.",
     p1Desc: "My own ad analytics and monitoring SaaS for marketers and agencies. Pulls spend, leads, and deal stages from ad platforms, chatbot tools, and CRMs onto one screen, compares daily trends, and sends automated alerts and client reports.",
     p1Btn: "Visit selector-ads.ru",
