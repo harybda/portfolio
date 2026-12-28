@@ -727,6 +727,10 @@
   }
   .knight-cta { display: flex; flex-wrap: wrap; gap: 10px; }
   .knight-link { cursor: pointer; }
+  /* the "open playlist" button is drawn in the video ending, this link makes it clickable */
+  .knight-player { position: relative; }
+  .knight-end { position: absolute; inset: 0 0 22% 0; border-radius: 14px 14px 0 0; cursor: pointer; }
+  .knight-end[hidden] { display: none; }
   .knight-video {
     display: block;
     width: 100%;
@@ -1209,11 +1213,14 @@
             <a href="https://www.youtube.com/shorts/fYjrUR0s2Nc" target="_blank" rel="noopener" class="phone-shot-btn knight-link" aria-label="Смотреть пролог на YouTube">
               <img src="assets/knight/prologue.jpg" alt="Обложка пролога «Рыцарь, живущий одним днём»" width="540" height="960" loading="lazy" />
             </a>
-            <video class="knight-video" controls playsinline preload="none" poster="assets/knight/clip.jpg" width="540" height="960" aria-label="Отрывок из первой серии, 24 секунды">
-              <source src="assets/knight/clip.mp4" type="video/mp4" />
-            </video>
+            <div class="knight-player">
+              <video class="knight-video" controls playsinline preload="none" poster="assets/knight/backstage1.jpg" width="720" height="1280" aria-label="Бэкстейдж первой серии, 37 секунд">
+                <source src="assets/knight/backstage1.mp4" type="video/mp4" />
+              </video>
+              <a href="https://www.youtube.com/playlist?list=PLes-Jbax_HCc" target="_blank" rel="noopener" class="knight-end" data-from="33.6" aria-label="Открыть плейлист на YouTube" hidden></a>
+            </div>
           </div>
-          <p class="shot-hint" data-i18n="k1Hint">Слева пролог целиком, справа отрывок из первой серии, 24 секунды со звуком.</p>
+          <p class="shot-hint" data-i18n="k1Hint">Слева пролог целиком, справа бэкстейдж первой серии, 37 секунд со звуком.</p>
         </div>
       </article>
     </div>
@@ -1629,7 +1636,7 @@ const I18N = {
     k1Btn2: "Все серии в Instagram",
     k1Btn3: "Все серии на YouTube",
     k1Access: "Фанатская анимация. Авторы манхвы: 소울풍, 이현민, 가나라, 이안. Официально она выходит на WEBTOON: The Knight Only Lives Today.",
-    k1Hint: "Слева пролог целиком, справа отрывок из первой серии, 24 секунды со звуком.",
+    k1Hint: "Слева пролог целиком, справа бэкстейдж первой серии, 37 секунд со звуком.",
     projIntro: "От своего SaaS и нативного Android-приложения до внутренней системы для компании в Дубае.",
     p1Desc: "Мой SaaS-сервис аналитики и контроля рекламы для таргетологов и агентств. Подтягивает расходы, заявки и статусы из рекламных кабинетов, бот-платформ и CRM на один экран, сравнивает динамику по дням и шлёт алерты и отчёты клиентам.",
     p1Btn: "Открыть selector-ads.ru",
@@ -1713,7 +1720,7 @@ const I18N = {
     k1Btn2: "All episodes on Instagram",
     k1Btn3: "All episodes on YouTube",
     k1Access: "Fan animation. Manhwa authors: 소울풍, 이현민, 가나라, 이안. The official release is on WEBTOON: The Knight Only Lives Today.",
-    k1Hint: "Left: the full prologue. Right: a 24-second clip from episode one, with sound.",
+    k1Hint: "Left: the full prologue. Right: how episode one was made, 37 seconds with sound, in Russian.",
     projIntro: "From my own SaaS and native Android app to an internal operations system for a company in Dubai.",
     p1Desc: "My own ad analytics and monitoring SaaS for marketers and agencies. Pulls spend, leads, and deal stages from ad platforms, chatbot tools, and CRMs onto one screen, compares daily trends, and sends automated alerts and client reports.",
     p1Btn: "Visit selector-ads.ru",
@@ -1776,6 +1783,18 @@ const I18N = {
 
 let currentLang = "ru";
 let lastTrigger = null;
+
+document.querySelectorAll(".knight-player").forEach(box => {
+  const video = box.querySelector("video"), link = box.querySelector(".knight-end");
+  const sync = () => { link.hidden = video.currentTime < Number(link.dataset.from); };
+  ["timeupdate", "seeked", "ended"].forEach(e => video.addEventListener(e, sync));
+  // in fullscreen the link is not reachable, so go back to the page when the video is over
+  video.addEventListener("ended", () => {
+    if (document.fullscreenElement === video) document.exitFullscreen();
+    else if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+  });
+  link.addEventListener("click", () => video.pause());
+});
 
 function setLang(l) {
   currentLang = l;
